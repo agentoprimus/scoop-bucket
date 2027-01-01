@@ -1,0 +1,16 @@
+{
+    "version": "0.1.0",
+    "description": "Converts emails (.eml) and saved web pages (.mhtml) to Word, Markdown, EPUB and more with pandoc, pictures included. Loads nothing from the internet.",
+    "homepage": "https://github.com/agentoprimus/pandoc-mime-reader",
+    "license": "MIT",
+    "notes": [
+        "pandoc-mime mail.eml -o mail.docx",
+        "pandoc-mime page.mhtml -t markdown --extract-media=. -o page.md",
+        "All options of pandoc work."
+    ],
+    "depends": "main/pandoc",
+    "url": "https://github.com/agentoprimus/scoop-bucket/releases/download/pandoc-mime-0.1.0/mime.lua",
+    "hash": "0fdd9ff70563dbe42d501148dc265277c513adb98c6098841b8c6039f9050e20",
+    "pre_install": "Set-Content \"$dir\\pandoc-mime.cmd\" '@pandoc -f \"%~dp0mime.lua\" %*' -Encoding ascii",
+    "bin": "pandoc-mime.cmd"
+}

@@ -1,0 +1,36 @@
+name: install and run
+on: [push, workflow_dispatch]
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scoop
+        shell: pwsh
+        run: |
+          Invoke-RestMethod get.scoop.sh -OutFile i.ps1; ./i.ps1 -RunAsAdmin
+          "$HOME\scoop\shims" >> $env:GITHUB_PATH
+      - name: Install both
+        shell: pwsh
+        run: |
+          scoop bucket add agentoprimus "https://github.com/${{ github.repository }}"
+          scoop install agentoprimus/pst-to-eml; scoop install agentoprimus/pandoc-mime
+          scoop list; scoop info agentoprimus/pst-to-eml; scoop info agentoprimus/pandoc-mime
+      - name: PowerShell
+        shell: pwsh
+        run: ./test/run.ps1
+      - name: Command prompt
+        shell: cmd
+        run: |
+          md "cmd füller" & copy test\sample.pst "cmd füller\alt & neu.pst" & copy test\sample.eml "cmd füller\mail 1.eml"
+          call pst-to-eml "cmd füller\alt & neu.pst" "cmd füller\mails" || exit /b 1
+          call pandoc-mime "cmd füller\mail 1.eml" -o "cmd füller\mail 1.docx" || exit /b 1
+          if not exist "cmd füller\mail 1.docx" exit /b 1
+          dir /s /b "cmd füller\mails\*.eml" | find /c ".eml" | findstr /x "5" || exit /b 1
+      - name: Uninstall
+        shell: pwsh
+        run: |
+          scoop uninstall pst-to-eml; scoop uninstall pandoc-mime
+          if (Get-Command pst-to-eml,pandoc-mime -ErrorAction SilentlyContinue) { throw 'still there' }

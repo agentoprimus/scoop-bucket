@@ -1,0 +1,15 @@
+{
+    "version": "0.2.0",
+    "description": "Converts Outlook archives (.pst, .ost) to .eml files, with contacts (.vcf), calendar (.ics) and a report of everything that is missing. No Outlook needed.",
+    "homepage": "https://github.com/agentoprimus/pst-tools/tree/main/pst-to-eml",
+    "license": "MIT",
+    "notes": [
+        "pst-to-eml archive.pst mails        writes into the new folder \"mails\"",
+        "pst-to-eml archive.pst mails.zip    writes into a new zip file"
+    ],
+    "depends": "main/nodejs",
+    "url": "https://github.com/agentoprimus/scoop-bucket/releases/download/pst-to-eml-0.2.0/pst-to-eml.mjs",
+    "hash": "77cfb496592dd105bd8d5a6128562d91d289cf46f33950cd5e06b7851ed33ad3",
+    "pre_install": "Set-Content \"$dir\\pst-to-eml.cmd\" '@node \"%~dp0pst-to-eml.mjs\" %*' -Encoding ascii",
+    "bin": "pst-to-eml.cmd"
+}
